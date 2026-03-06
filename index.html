@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TX Travel - Tour Price Calculator Pro</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Font Awesome untuk Icon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- SheetJS untuk Export Excel -->
+    <script src="https://cdn.sheetjs.com/xlsx-latest/package/dist/xlsx.full.min.js"></script>
+    <!-- html2pdf untuk Export PDF -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <div class="logo">
+            <i class="fas fa-plane-departure"></i>
+            <h1>TX Travel</h1>
+        </div>
+        <div class="header-actions">
+            <button id="themeToggle" class="btn-icon" title="Toggle Dark Mode">
+                <i class="fas fa-moon"></i>
+            </button>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2><i class="fas fa-calculator"></i> Hitung Harga Tour</h2>
+        
+        <div class="form-grid">
+            <div class="form-group">
+                <label for="tanggal">Tanggal Keberangkatan</label>
+                <input type="date" id="tanggal">
+            </div>
+            <div class="form-group">
+                <label for="basic">Harga Basic (Rp)</label>
+                <input type="number" id="basic" placeholder="Contoh: 5000000">
+            </div>
+            <div class="form-group">
+                <label for="visa">Biaya Visa (Rp)</label>
+                <input type="number" id="visa" placeholder="Contoh: 1500000">
+            </div>
+            <div class="form-group">
+                <label for="tipping">Tipping (Rp)</label>
+                <input type="number" id="tipping" placeholder="Contoh: 500000">
+            </div>
+            <div class="form-group">
+                <label for="komisi">Komisi (Rp)</label>
+                <input type="number" id="komisi" placeholder="Contoh: 200000">
+            </div>
+        </div>
+
+        <div class="btn-group">
+            <button class="btn-calc" onclick="hitungHarga()">
+                <i class="fas fa-calculator"></i> Hitung Harga
+            </button>
+            <button class="btn-save" onclick="simpanData()">
+                <i class="fas fa-save"></i> Simpan ke Tabel
+            </button>
+        </div>
+    </div>
+
+    <!-- Area Hasil Perhitungan -->
+    <div class="result-box" id="resultBox" style="display:none;">
+        <div class="result-row">
+            <span>PPN (1.1%):</span>
+            <span id="res-ppn">Rp 0</span>
+        </div>
+        <div class="result-row">
+            <span>Visa:</span>
+            <span id="res-visa">Rp 0</span>
+        </div>
+        <div class="result-row">
+            <span>Tipping:</span>
+            <span id="res-tipping">Rp 0</span>
+        </div>
+        <div class="result-row total">
+            <span>Total Harga (Netto):</span>
+            <span id="res-total">Rp 0</span>
+        </div>
+        <small style="color: #777; display: block; margin-top: 5px;">*Total harga tidak termasuk komisi</small>
+    </div>
+
+    <!-- Toolbar Tabel -->
+    <div class="table-toolbar">
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Cari data..." onkeyup="filterTable()">
+        </div>
+        <div class="action-buttons">
+            <button class="btn-export" onclick="exportToExcel()">
+                <i class="fas fa-file-excel"></i> Excel
+            </button>
+            <button class="btn-export" onclick="exportToPDF()">
+                <i class="fas fa-file-pdf"></i> PDF
+            </button>
+            <button class="btn-print" onclick="window.print()">
+                <i class="fas fa-print"></i> Cetak
+            </button>
+            <button class="btn-clear" onclick="hapusSemuaData()">
+                <i class="fas fa-trash"></i> Hapus Semua
+            </button>
+        </div>
+    </div>
+
+    <!-- Tabel Data -->
+    <div class="table-container" id="printableArea">
+        <h3><i class="fas fa-list"></i> Riwayat Data Tersimpan</h3>
+        <table id="dataTable">
+            <thead>
+                <tr>
+                    <th>Tanggal</th>
+                    <th>Basic</th>
+                    <th>PPN</th>
+                    <th>Visa</th>
+                    <th>Tipping</th>
+                    <th>Komisi</th>
+                    <th>Total (Netto)</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Data akan masuk di sini -->
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Menghubungkan file JavaScript -->
+<script src="script.js"></script>
+
+</body>
+</html>
